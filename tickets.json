@@ -1,0 +1,73 @@
+
+[
+  {
+    "ticket_id": "T101",
+    "subject": "Order not delivered",
+    "body": "My order A123 has not arrived yet. Please check its status.",
+    "customer_email": "customer1@example.com",
+    "order_id": "A123"
+  },
+  {
+    "ticket_id": "T102",
+    "subject": "Refund request",
+    "body": "I received a damaged product and want a refund.",
+    "customer_email": "customer2@example.com",
+    "order_id": "A124"
+  },
+  {
+    "ticket_id": "T103",
+    "subject": "Payment deducted twice",
+    "body": "I was charged twice for the same order. Please help.",
+    "customer_email": "customer3@example.com",
+    "order_id": "A125"
+  },
+  {
+    "ticket_id": "T104",
+    "subject": "App crashes",
+    "body": "The application crashes whenever I try to open my orders page.",
+    "customer_email": "customer4@example.com",
+    "order_id": ""
+  },
+  {
+    "ticket_id": "T105",
+    "subject": "Where is my package?",
+    "body": "Please tell me the shipping status of order A127.",
+    "customer_email": "customer5@example.com",
+    "order_id": "A127"
+  },
+  {
+    "ticket_id": "T106",
+    "subject": "Refund status",
+    "body": "My refund has not arrived. Can you check whether I am eligible?",
+    "customer_email": "customer6@example.com",
+    "order_id": "A126"
+  },
+  {
+    "ticket_id": "T107",
+    "subject": "Website login problem",
+    "body": "I cannot log in even after entering the correct password.",
+    "customer_email": "customer7@example.com",
+    "order_id": ""
+  },
+  {
+    "ticket_id": "T108",
+    "subject": "Wrong shipping address",
+    "body": "I entered the wrong address for order A128. Can you help?",
+    "customer_email": "customer8@example.com",
+    "order_id": "A128"
+  },
+  {
+    "ticket_id": "T109",
+    "subject": "Unexpected charge",
+    "body": "There is an extra charge on my account. Please investigate.",
+    "customer_email": "customer9@example.com",
+    "order_id": "A125"
+  },
+  {
+    "ticket_id": "T110",
+    "subject": "General product question",
+    "body": "I want to know more about your product features.",
+    "customer_email": "customer10@example.com",
+    "order_id": ""
+  }
+]
