@@ -1,0 +1,13 @@
+CANCELLATION POLICY
+
+1. Customers can request cancellation while an order is still processing.
+
+2. Orders that have already been shipped cannot be guaranteed cancellation.
+
+3. Cancellation requests must include the order ID.
+
+4. Cancelled orders are eligible for refund review.
+
+5. The support team must confirm whether a cancellation request was successful.
+
+6. TicketPilot must not claim that an order has been cancelled without confirmation.

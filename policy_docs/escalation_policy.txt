@@ -1,0 +1,13 @@
+ESCALATION POLICY
+
+1. Customers reporting duplicate or unexpected charges must be referred to the billing support team for investigation.
+
+2. Suspected fraudulent transactions must be escalated to the support team immediately.
+
+3. Technical issues that cannot be resolved through basic troubleshooting should be escalated to the technical support team.
+
+4. Missing orders and significant delivery delays should be reviewed by the shipping support team.
+
+5. Refund disputes must be reviewed by a human support representative.
+
+6. TicketPilot must not claim that an issue has been resolved until confirmation is available.

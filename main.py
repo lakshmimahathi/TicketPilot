@@ -8,7 +8,7 @@ from tools import (
     classify_ticket_category,
     check_refund_eligibility
 )
-
+from policy_search import search_policy_docs
 
 SYSTEM_PROMPT = """
 You are TicketPilot, an AI customer support triage agent.
@@ -23,13 +23,19 @@ Your responsibilities:
 6. Use multiple tools when necessary.
 7. Draft a short, polite, and helpful customer response.
 8. Return the suggested category and drafted reply.
+9. Before answering questions about refunds, shipping deadlines,
+   cancellation, warranty, or company policies, always call
+   search_policy_docs first.
+10. Use the retrieved policy information when drafting the reply
+    and mention the policy source filenames.
 
 Available tools:
 - lookup_order_status: Checks the status of an order.
 - classify_ticket_category: Classifies a ticket as billing,
   shipping, bug, or other.
 - check_refund_eligibility: Checks refund eligibility.
-
+- search_policy_docs: Searches policy documents and retrieves
+  relevant policy information.
 Rules:
 - Never invent order information.
 - Never claim a refund has been processed.
@@ -37,6 +43,10 @@ Rules:
 - Do not call tools when they are not relevant.
 - Use the tool results to prepare your final response.
 - For unexpected or duplicate charges, classify as billing and investigate the payment concern. Do not call check_refund_eligibility unless the customer explicitly requests a refund or asks about refund eligibility.
+- Never invent policy rules.
+- If the retrieved documents do not contain enough information,
+  honestly say that the policy cannot be confirmed.
+- Include the source filename when using retrieved policy information.
 """
 
 
@@ -99,8 +109,28 @@ refund_tool = {
     }
 }
 
+policy_tool = {
+    "type": "function",
+    "name": "search_policy_docs",
+    "description": "Search company policy documents for accurate rules about refunds, shipping, cancellation, warranty, and escalation. Use this before answering policy-related questions.",
+    "parameters": {
+        "type": "object",
+        "properties": {
+            "query": {
+                "type": "string",
+                "description": "The customer's policy-related question"
+            },
+            "top_k": {
+                "type": "integer",
+                "description": "Number of relevant policy chunks to retrieve"
+            }
+        },
+        "required": ["query"]
+    }
+}
+
 # Combine all available tools
-all_tools = [order_tool, classify_tool, refund_tool]
+all_tools = [order_tool, classify_tool, refund_tool, policy_tool]
 
 # Ask Gemini
 
@@ -148,6 +178,10 @@ generation_config={"thinking_level": "medium"},
                 elif tool_name == "check_refund_eligibility":
                     result = check_refund_eligibility(**arguments)
 
+                elif tool_name == "search_policy_docs":
+                    policy_results = search_policy_docs(**arguments)
+                    result = {"policy_results": policy_results}
+
                 else:
                     result = {"error": "Unknown tool"}
 
@@ -192,8 +226,8 @@ def main():
     print("=" * 45)
 
     completed_ticket_ids = {
-    "T101", "T102", "T103",
-    "T104", "T105", "T106"
+    "T101", "T102", "T103", "T104",
+    "T105", "T106", "T107", "T108", "T109"
 }
 
     for ticket in tickets:
