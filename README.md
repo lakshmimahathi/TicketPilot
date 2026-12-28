@@ -1,74 +1,179 @@
-# TicketPilot – Multi-Tool Triage Agent
 
-TicketPilot is an AI-powered customer support ticket triage agent built using Python and Google's Gemini API. It automatically classifies support tickets, checks order status, and evaluates refund eligibility using multiple tools.
+# TicketPilot – AI-Powered Customer Support Triage Agent
+
+TicketPilot is an AI-powered customer support automation system that classifies support tickets, retrieves relevant company policies, checks order information, and generates helpful customer responses.
 
 ## Features
 
-- Automatically classifies tickets into Billing, Shipping, Bug, and Other.
-- Looks up order status using order IDs.
-- Checks refund eligibility based on predefined demo rules.
-- Uses multiple tools when required.
-- Generates customer-friendly support replies.
-- Includes a maximum 5-round tool-call safety limit.
-- Avoids unnecessary tool calls through improved system instructions.
+- AI-based support ticket classification.
+- Multi-tool function calling using Google Gemini.
+- Order status lookup.
+- Refund eligibility checking.
+- Retrieval-Augmented Generation (RAG) for policy-grounded responses.
+- Semantic search using Sentence Transformers.
+- FastAPI REST API.
+- Input validation and exception handling.
+- Guardrails for low-confidence classification and missing policy retrieval.
+- Human escalation for ambiguous or sensitive requests.
+- Request logging with timestamps, ticket IDs, categories, and tools used.
+- Evaluation framework with 10 test tickets.
 
 ## Technologies Used
 
 - Python
 - Google Gemini API
 - Google GenAI SDK
+- FastAPI
+- Uvicorn
+- Sentence Transformers
+- all-MiniLM-L6-v2
 - JSON
-- Python dotenv
+- Pydantic
 
 ## Project Structure
 
 ```text
 TicketPilot/
+│
 ├── main.py
+├── api.py
 ├── tools.py
+├── policy_search.py
+├── evaluate.py
+├── eval_tickets.json
 ├── tickets.json
+├── policy_docs/
+├── embedding_cache.json
 ├── requirements.txt
-├── README.md
-└── .gitignore
+├── ticketpilot.log
+├── .env
+└── README.md
 ```
 
-## How to Run
+## Setup Instructions
 
-1. Clone the repository.
-2. Install dependencies:
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/lakshmimahathi/TicketPilot.git
+cd TicketPilot
+```
+
+### 2. Create a virtual environment
+
+```bash
+python -m venv venv
+```
+
+Activate it on Windows:
+
+```powershell
+venv\Scripts\activate
+```
+
+### 3. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-3. Create a `.env` file and add your Gemini API key:
+### 4. Configure API key
 
-```text
-GEMINI_API_KEY=your_api_key
+Create a `.env` file in the project root:
+
+```env
+GEMINI_API_KEY=your_api_key_here
 ```
 
-4. Run the project:
+Never upload your API key to GitHub.
+
+## Run the API
 
 ```bash
-python main.py
+uvicorn api:app --reload
 ```
 
-## Tools Implemented
+Open the interactive API documentation:
 
-- `classify_ticket_category`: Identifies the ticket category.
-- `lookup_order_status`: Retrieves the order status.
-- `check_refund_eligibility`: Checks demo refund eligibility.
+http://127.0.0.1:8000/docs
 
-## Testing
+### API Endpoint
 
-Tested with 10 sample customer support tickets covering billing, shipping, technical issues, and general queries.
+**POST /triage**
 
-Verified:
-- Multiple tool calls for relevant tickets.
-- Customer-friendly responses.
-- Maximum tool-call round safety limit.
-- Improved tool selection through prompt refinement.
+Example request:
 
-## Note
+```json
+{
+  "ticket_id": "T112",
+  "subject": "I want to know the refund policy",
+  "body": "Please explain the refund policy for my order.",
+  "customer_email": "test@example.com",
+  "order_id": "A123"
+}
+```
 
-This is an educational demonstration using fictional tickets and predefined order data. Refund eligibility does not represent a real company's refund policy.
+The API returns:
+- Ticket ID
+- Predicted category
+- Drafted customer reply
+- Tools used
+- Escalation status
+- Confidence estimate
+
+## Run Evaluations
+
+```bash
+python evaluate.py
+```
+
+The evaluation framework tests 10 sample tickets and checks:
+- Category prediction.
+- Policy document retrieval.
+
+Latest evaluation result:
+
+**10/10 test cases passed (100% on the current evaluation checks).**
+
+## Guardrails
+
+TicketPilot includes:
+- Low-confidence classification detection.
+- Human escalation for explicit human-support requests.
+- Escalation when required policy information is unavailable.
+- A maximum tool-call round limit.
+
+The confidence estimate is a keyword-based heuristic, not a calibrated probability.
+
+## Request Logging
+
+API requests are recorded in `ticketpilot.log`.
+
+Logged information includes:
+- Timestamp
+- Ticket ID
+- Category
+- Tools called
+- Escalation status
+
+## Limitations
+
+- Requires an internet connection and a valid Gemini API key for LLM processing.
+- Policy retrieval uses the locally stored policy documents.
+- Confidence estimation is rule-based.
+- Human escalation currently adds an escalation marker; it does not send an actual notification to a support team.
+- Evaluation results are based on the included sample test cases.
+
+## Future Improvements
+
+- Batch ticket processing.
+- Dashboard for ticket analytics.
+- Actual human-support notification integration.
+- More comprehensive evaluation metrics.
+- Improved confidence calibration.
+
+## Author
+
+Lakshmi Mahathi Bhimavarapu
+
+AI Engineer Internship Project – SkillMe

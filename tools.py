@@ -25,6 +25,7 @@ def lookup_order_status(order_id: str) -> dict:
     }
 
 
+
 def classify_ticket_category(text: str) -> str:
     text = text.lower()
 
@@ -32,8 +33,12 @@ def classify_ticket_category(text: str) -> str:
         "payment", "charged", "charge", "refund", "money", "billing"
     ]
 
+    cancellation_keywords = [
+        "cancel", "cancellation"
+    ]
+
     shipping_keywords = [
-        "delivery", "delivered", "shipping", "order",
+        "delivery", "delivered", "shipping",
         "package", "address", "tracking"
     ]
 
@@ -45,6 +50,9 @@ def classify_ticket_category(text: str) -> str:
     if any(word in text for word in billing_keywords):
         return "billing"
 
+    elif any(word in text for word in cancellation_keywords):
+        return "other"
+
     elif any(word in text for word in shipping_keywords):
         return "shipping"
 
@@ -53,7 +61,6 @@ def classify_ticket_category(text: str) -> str:
 
     else:
         return "other"
-
 
 def check_refund_eligibility(order_id: str) -> dict:
     if order_id not in orders:

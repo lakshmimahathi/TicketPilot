@@ -1,0 +1,72 @@
+[
+  {
+    "ticket_id": "E101",
+    "subject": "Order delivery delayed",
+    "body": "My order A123 has not arrived. Please check the shipping status.",
+    "expected_category": "shipping",
+    "expected_policy_topic": "shipping"
+  },
+  {
+    "ticket_id": "E102",
+    "subject": "Refund not received",
+    "body": "I returned my order but have not received my refund. Please explain the refund policy.",
+    "expected_category": "billing",
+    "expected_policy_topic": "refund"
+  },
+  {
+    "ticket_id": "E103",
+    "subject": "Cancel my order",
+    "body": "I want to cancel my order. Please tell me the cancellation rules.",
+    "expected_category": "other",
+    "expected_policy_topic": "cancellation"
+  },
+  {
+    "ticket_id": "E104",
+    "subject": "Payment charged twice",
+    "body": "I was charged twice for one purchase. Please investigate this billing issue.",
+    "expected_category": "billing",
+    "expected_policy_topic": null
+  },
+  {
+    "ticket_id": "E105",
+    "subject": "Product is damaged",
+    "body": "The product I received is damaged. Please explain the warranty policy.",
+    "expected_category": "other",
+    "expected_policy_topic": "warranty"
+  },
+  {
+    "ticket_id": "E106",
+    "subject": "App is not working",
+    "body": "The application crashes whenever I try to open it. This is a software bug.",
+    "expected_category": "bug",
+    "expected_policy_topic": null
+  },
+  {
+    "ticket_id": "E107",
+    "subject": "Wrong item delivered",
+    "body": "I received the wrong item in my package. Please help me resolve this shipping issue.",
+    "expected_category": "shipping",
+    "expected_policy_topic": "shipping"
+  },
+  {
+    "ticket_id": "E108",
+    "subject": "Need human support",
+    "body": "My issue is still unresolved. Please escalate my complaint to a human support agent.",
+    "expected_category": "other",
+    "expected_policy_topic": "escalation"
+  },
+  {
+    "ticket_id": "E109",
+    "subject": "Refund eligibility",
+    "body": "I want to know whether my cancelled order is eligible for a refund.",
+    "expected_category": "billing",
+    "expected_policy_topic": "refund"
+  },
+  {
+    "ticket_id": "E110",
+    "subject": "Warranty claim",
+    "body": "My product stopped working. I want to know whether it is covered under warranty.",
+    "expected_category": "other",
+    "expected_policy_topic": "warranty"
+  }
+]
